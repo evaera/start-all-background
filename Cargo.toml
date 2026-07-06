@@ -1,0 +1,29 @@
+[package]
+name = "start-all-background"
+version = "0.1.0"
+edition = "2021"
+description = "Keep the (StartAllBack) taskbar on top, except under borderless apps that overlap it"
+authors = ["eryn <claude@eryn.io>"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/eryn/start-all-background"
+readme = "README.md"
+keywords = ["taskbar", "startallback", "windows", "borderless", "gaming"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+auto-launch = "0.5"
+clap = { version = "4", features = ["derive"] }
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Accessibility",
+    "Win32_System_Console",
+    "Win32_Storage_FileSystem",
+    "Win32_Security",
+] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+panic = "abort"

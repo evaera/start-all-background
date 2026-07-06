@@ -1,0 +1,7 @@
+# Rust build output
+/target
+
+# rustfmt backups
+**/*.rs.bk
+
+# Cargo.lock is kept: this is a binary, so pin the dependency versions.
